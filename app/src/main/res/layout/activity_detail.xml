@@ -1,0 +1,231 @@
+<?xml version="1.0" encoding="utf-8"?>
+<ScrollView xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:padding="14dp"
+    android:clipToPadding="false"
+    android:background="@color/bg_screen">
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="vertical"
+        android:paddingBottom="16dp">
+
+        <!-- Верхний баннер книги -->
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="vertical"
+            android:padding="18dp"
+            android:background="@drawable/bg_header_gradient"
+            android:elevation="4dp"
+            android:layout_marginBottom="14dp">
+
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:orientation="horizontal"
+                android:gravity="center_vertical">
+
+                <ImageView
+                    android:id="@+id/ivDetailBook"
+                    android:layout_width="56dp"
+                    android:layout_height="56dp"
+                    android:padding="12dp"
+                    android:background="@drawable/bg_icon_circle"
+                    android:src="@drawable/ic_book_vector"
+                    android:contentDescription="Обложка книги"
+                    android:layout_marginEnd="14dp" />
+
+                <LinearLayout
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    android:layout_weight="1"
+                    android:orientation="vertical">
+
+                    <TextView
+                        android:id="@+id/tvDetailTitle"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:text="Название книги"
+                        android:textSize="19sp"
+                        android:textStyle="bold"
+                        android:textColor="@color/white" />
+
+                    <TextView
+                        android:id="@+id/tvDetailAuthor"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:text="Автор"
+                        android:textSize="14sp"
+                        android:textColor="#E8EAF6"
+                        android:layout_marginTop="2dp" />
+                </LinearLayout>
+            </LinearLayout>
+
+            <TextView
+                android:id="@+id/tvDetailStatusPill"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="На руках у читателя"
+                android:textSize="12sp"
+                android:textStyle="bold"
+                android:paddingHorizontal="12dp"
+                android:paddingVertical="5dp"
+                android:background="@drawable/bg_badge_active"
+                android:textColor="@color/status_active_text"
+                android:layout_marginTop="12dp" />
+        </LinearLayout>
+
+        <!-- Детальная карточка формуляра -->
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="vertical"
+            android:padding="16dp"
+            android:background="@drawable/bg_card_surface"
+            android:elevation="2dp"
+            android:layout_marginBottom="14dp">
+
+            <TextView
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:text="Паспорт выдачи"
+                android:textSize="15sp"
+                android:textStyle="bold"
+                android:textColor="@color/primary_indigo"
+                android:layout_marginBottom="8dp" />
+
+            <TextView
+                android:id="@+id/tvDetailInfo"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:textSize="14sp"
+                android:lineSpacingExtra="6dp"
+                android:textColor="@color/text_primary"
+                android:text="Детальная информация о выдаче" />
+        </LinearLayout>
+
+        <!-- Блок расчёта предметного показателя (проверка просрочки и штрафа) -->
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="vertical"
+            android:padding="16dp"
+            android:background="@drawable/bg_card_surface"
+            android:elevation="2dp"
+            android:layout_marginBottom="14dp">
+
+            <TextView
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:text="Калькулятор срока пользования и пени"
+                android:textSize="15sp"
+                android:textStyle="bold"
+                android:textColor="@color/accent_teal"
+                android:layout_marginBottom="4dp" />
+
+            <TextView
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:text="Введите фактическое количество дней у читателя для расчета просрочки:"
+                android:textSize="12sp"
+                android:textColor="@color/text_secondary"
+                android:layout_marginBottom="8dp" />
+
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:orientation="horizontal"
+                android:gravity="center_vertical">
+
+                <EditText
+                    android:id="@+id/etActualDays"
+                    android:layout_width="0dp"
+                    android:layout_height="46dp"
+                    android:layout_weight="1"
+                    android:background="@drawable/bg_input_field"
+                    android:paddingHorizontal="12dp"
+                    android:hint="Дней (напр. 20)"
+                    android:textSize="14sp"
+                    android:inputType="number"
+                    android:layout_marginEnd="8dp" />
+
+                <Button
+                    android:id="@+id/btnCalculatePenalty"
+                    android:layout_width="wrap_content"
+                    android:layout_height="46dp"
+                    android:text="Рассчитать"
+                    android:textAllCaps="false"
+                    android:textStyle="bold"
+                    android:backgroundTint="@color/accent_teal"
+                    app:cornerRadius="10dp" />
+            </LinearLayout>
+
+            <TextView
+                android:id="@+id/tvPenaltyResult"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:text="Укажите дни и нажмите «Рассчитать»"
+                android:textSize="13sp"
+                android:padding="10dp"
+                android:background="@color/accent_teal_light"
+                android:textColor="#004D40"
+                android:layout_marginTop="10dp" />
+        </LinearLayout>
+
+        <!-- Кнопки управления карточкой -->
+        <Button
+            android:id="@+id/btnToggleReturn"
+            android:layout_width="match_parent"
+            android:layout_height="50dp"
+            android:text="Отметить как возвращенную"
+            android:textAllCaps="false"
+            android:textStyle="bold"
+            android:backgroundTint="#2E7D32"
+            app:cornerRadius="12dp"
+            android:layout_marginBottom="8dp" />
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="horizontal"
+            android:layout_marginBottom="8dp">
+
+            <Button
+                android:id="@+id/btnEditRecord"
+                android:layout_width="0dp"
+                android:layout_height="48dp"
+                android:layout_weight="1"
+                android:text="Редактировать"
+                android:textAllCaps="false"
+                android:textStyle="bold"
+                android:backgroundTint="@color/primary_indigo"
+                app:cornerRadius="12dp"
+                android:layout_marginEnd="8dp" />
+
+            <Button
+                android:id="@+id/btnDeleteRecord"
+                android:layout_width="0dp"
+                android:layout_height="48dp"
+                android:layout_weight="1"
+                android:text="Удалить"
+                android:textAllCaps="false"
+                android:textStyle="bold"
+                android:backgroundTint="@color/danger_red"
+                app:cornerRadius="12dp" />
+        </LinearLayout>
+
+        <Button
+            android:id="@+id/btnBackToMain"
+            android:layout_width="match_parent"
+            android:layout_height="48dp"
+            android:text="Вернуться к списку"
+            android:textAllCaps="false"
+            android:backgroundTint="#64748B"
+            app:cornerRadius="12dp" />
+
+    </LinearLayout>
+</ScrollView>

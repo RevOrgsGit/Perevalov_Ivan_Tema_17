@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="utf-8"?>
+<menu xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto">
+    <item
+        android:id="@+id/menu_add_record"
+        android:title="Добавить запись"
+        app:showAsAction="never" />
+    <item
+        android:id="@+id/menu_stats"
+        android:title="Статистика библиотеки"
+        app:showAsAction="never" />
+    <item
+        android:id="@+id/menu_about"
+        android:title="О программе"
+        app:showAsAction="never" />
+</menu>
